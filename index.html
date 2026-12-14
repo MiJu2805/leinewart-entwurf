@@ -137,6 +137,56 @@ legend{font-weight:700;font-size:1.05rem;padding:0;margin-bottom:12px}
 .galerie{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:14px;margin-bottom:22px}
 .galerie .foto{height:300px}
 
+/* Haus zum Durchscrollen */
+.haus{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start}
+.buehne{position:sticky;top:92px;z-index:5;background:var(--petrol);background-image:radial-gradient(520px 300px at 85% 0,#1d6361,transparent);border-radius:24px;padding:16px 16px 8px;box-shadow:var(--shadow)}
+.buehne-kopf{display:flex;align-items:center;gap:10px;color:var(--sand);font-weight:700;margin:2px 4px 4px;min-height:30px}
+.buehne-kopf i{font-style:normal;font-size:.76rem;background:rgba(255,255,255,.13);padding:4px 10px;border-radius:999px;font-weight:650;white-space:nowrap}
+.buehne svg{width:100%;height:auto;max-height:calc(100vh - 190px)}
+.stationen{padding:4vh 0 6vh}
+.station{min-height:44vh;display:grid;align-content:center;gap:8px;padding:16px 0;transition:opacity .3s}
+.js .station{opacity:.3}
+.js .station.on{opacity:1}
+.station .nr{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.08em}
+.station h3{font-size:clamp(1.45rem,2.4vw,1.95rem);letter-spacing:-.02em}
+.station p{color:var(--muted);max-width:36ch;font-size:1.05rem}
+.hs{fill:none;stroke:#bcd8d1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hf{fill:rgba(255,255,255,.07);stroke:#bcd8d1;stroke-width:2;stroke-linejoin:round}
+.ha{fill:none;stroke:#ff7a3d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.z .hl{opacity:0;transition:opacity .35s}
+.z.on .hl{opacity:1}
+.z .pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.z.on .pop{transform:scale(1)}
+.z.on .pop.d1{transition-delay:.12s}.z.on .pop.d2{transition-delay:.24s}.z.on .pop.d3{transition-delay:.36s}
+.z.on .mv-maeher{animation:maeher 2.6s ease-in-out infinite alternate}
+.z.on .mv-tonnen{animation:tonnen 2.2s ease-in-out infinite alternate}
+.z.on .flocke{animation:schnee 2.8s linear infinite}
+.z.on .funkel{animation:funkel 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.z.on .glow{animation:glow 1.8s ease-in-out infinite}
+.z.on .decke{animation:raeumen 2.6s ease-in-out .3s forwards;transform-box:fill-box}
+.z.on .decke.l{transform-origin:left}.z.on .decke.r{transform-origin:right}
+@keyframes maeher{to{transform:translateX(58px)}}
+@keyframes tonnen{to{transform:translateX(16px)}}
+@keyframes schnee{from{transform:translateY(-40px);opacity:0}15%{opacity:1}to{transform:translateY(430px);opacity:.9}}
+@keyframes funkel{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes raeumen{to{transform:scaleX(.12)}}
+.komplett{margin-top:22px;background:var(--petrol);color:var(--sand);border-radius:var(--r);padding:26px 30px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.komplett p{color:#c9dcd6;margin-top:4px}
+
+/* PLZ-Check */
+.plz{display:flex;gap:10px;margin-top:26px;max-width:440px}
+.area .wrap>*,.haus>*{min-width:0}
+.plz input{flex:1;min-width:0;width:0;font:inherit;font-size:1.1rem;font-weight:650;letter-spacing:.08em;padding:14px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:inherit}
+.plz-out{margin-top:14px;min-height:64px;font-weight:600;display:grid;gap:10px;justify-items:start}
+.plz-out.ja{color:var(--ok)}.plz-out.rand{color:#8a5a00}.plz-out.nein{color:#b3261e}
+.plz-out .btn{padding:11px 20px;font-size:.95rem}
+.map circle[data-ort]{transform-box:fill-box;transform-origin:center;transition:transform .3s,fill .3s}
+.map circle.hit{fill:#ff7a3d;transform:scale(2.1)}
+.map .ring{opacity:0;transform-box:fill-box;transform-origin:center}
+.map .ring.hit{animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+
 /* Zielgruppen-Leiste */
 .strip{padding:28px 0 0}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
@@ -240,7 +290,11 @@ footer.site a:hover{color:var(--ink)}
 
 @media (max-width:1000px){
   .nav nav{display:none}
-  .hero .wrap,.proof .wrap,.area .wrap,.ali .wrap{grid-template-columns:1fr}
+  .hero .wrap,.proof .wrap,.area .wrap,.ali .wrap,.haus{grid-template-columns:1fr}
+  .buehne{top:70px;padding:10px 12px 4px;border-radius:18px}
+  .buehne svg{max-height:34vh}
+  .stationen{padding:2vh 0}
+  .station{min-height:34vh}
   .ali .foto{aspect-ratio:1/1;max-width:420px}
   .grid3{grid-template-columns:1fr 1fr}
   .grid4,.steps{grid-template-columns:1fr 1fr}
@@ -425,25 +479,89 @@ footer.site a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Leistungen</span>
-      <h2>Alles, was ein Objekt im Alltag braucht.</h2>
-      <p class="lead">Einzeln oder als Komplettbetreuung.</p>
+      <h2>Ein Haus, acht Aufgaben, ein Ansprechpartner.</h2>
+      <p class="lead">Scrollen Sie durch Ihr Objekt. Einzeln buchbar oder als Komplettbetreuung.</p>
     </div>
-    <div class="galerie">
+    <div class="haus">
+      <div class="buehne">
+        <div class="buehne-kopf"><i>1 / 8</i><span>Objektkontrolle</span></div>
+      <svg viewBox="0 0 520 540" role="img" aria-label="Schnittansicht eines Mehrfamilienhauses mit den betreuten Bereichen">
+        <defs><g id="ok"><circle r="13" fill="#ff7a3d"/><path d="M-5.5 .5 -1.500 4.500 6 -4" fill="none" stroke="#3a1400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></defs>
+        <g class="z" data-z="winter"><circle class="flocke hl" cx="177" cy="60" r="2.2" fill="#fff" style="animation-delay:-1.2s"/><circle class="flocke hl" cx="345" cy="3" r="2.2" fill="#fff" style="animation-delay:-2.6s"/><circle class="flocke hl" cx="286" cy="6" r="2.8" fill="#fff" style="animation-delay:-1.8s"/><circle class="flocke hl" cx="41" cy="58" r="3.4" fill="#fff" style="animation-delay:-0.6s"/><circle class="flocke hl" cx="31" cy="5" r="2.8" fill="#fff" style="animation-delay:-1.3s"/><circle class="flocke hl" cx="47" cy="15" r="2.2" fill="#fff" style="animation-delay:-1.7s"/><circle class="flocke hl" cx="229" cy="3" r="3.4" fill="#fff" style="animation-delay:-0.3s"/><circle class="flocke hl" cx="497" cy="14" r="3.4" fill="#fff" style="animation-delay:-2.0s"/><circle class="flocke hl" cx="310" cy="60" r="2.2" fill="#fff" style="animation-delay:-1.8s"/><circle class="flocke hl" cx="311" cy="25" r="2.2" fill="#fff" style="animation-delay:-0.7s"/><circle class="flocke hl" cx="35" cy="35" r="2.2" fill="#fff" style="animation-delay:-0.9s"/><circle class="flocke hl" cx="226" cy="9" r="3.4" fill="#fff" style="animation-delay:-0.3s"/><circle class="flocke hl" cx="304" cy="19" r="3.4" fill="#fff" style="animation-delay:-2.6s"/><circle class="flocke hl" cx="361" cy="11" r="2.2" fill="#fff" style="animation-delay:-1.8s"/><circle class="flocke hl" cx="304" cy="40" r="2.2" fill="#fff" style="animation-delay:-1.1s"/><circle class="flocke hl" cx="61" cy="35" r="3.4" fill="#fff" style="animation-delay:-0.2s"/></g>
+        <path class="hs" d="M0 440H520"/>
+        <rect class="hf" x="120" y="440" width="280" height="80"/>
+        <rect class="hf" x="120" y="140" width="280" height="300"/>
+        <polygon class="hf" points="104,140 260,58 416,140"/>
+        <path class="hs" d="M120 240H400M120 340H400M232 140V440M288 140V440"/>
+        <rect class="hf" x="142" y="168" width="34" height="44" rx="3"/><rect class="hf" x="186" y="168" width="34" height="44" rx="3"/><rect class="hf" x="300" y="168" width="34" height="44" rx="3"/><rect class="hf" x="344" y="168" width="34" height="44" rx="3"/><rect class="hf" x="142" y="268" width="34" height="44" rx="3"/><rect class="hf" x="186" y="268" width="34" height="44" rx="3"/><rect class="hf" x="300" y="268" width="34" height="44" rx="3"/><rect class="hf" x="344" y="268" width="34" height="44" rx="3"/><rect class="hf" x="142" y="368" width="34" height="44" rx="3"/><rect class="hf" x="186" y="368" width="34" height="44" rx="3"/><rect class="hf" x="300" y="368" width="34" height="44" rx="3"/><rect class="hf" x="344" y="368" width="34" height="44" rx="3"/>
+        <g class="hs" opacity=".55"><polyline points="236,240 284,190 236,140"/><polyline points="236,340 284,290 236,240"/><polyline points="236,440 284,390 236,340"/></g>
+        <rect class="hf" x="245" y="384" width="30" height="56" rx="2"/>
+        <circle cx="260" cy="372" r="4" fill="#bcd8d1"/>
+        <rect class="hf" x="150" y="462" width="40" height="46" rx="5"/><path class="hs" d="M190 474h36v-34"/>
+        <rect class="hf" x="318" y="486" width="26" height="22"/><rect class="hf" x="348" y="474" width="34" height="34"/>
+        <rect class="hf" x="14" y="398" width="58" height="42" rx="12"/>
+        <path class="hs" d="M92 440V392"/><circle class="hf" cx="92" cy="364" r="28"/>
+
+        <g class="z" data-z="uebergabe">
+          <rect class="hl" x="288" y="240" width="112" height="100" fill="#ff7a3d" fill-opacity=".3"/>
+          <g transform="translate(344 290)"><g class="pop"><circle r="20" fill="#ff7a3d"/><g fill="none" stroke="#3a1400" stroke-width="2.6" stroke-linecap="round"><circle cx="-5" cy="0" r="5"/><path d="M0 0h11M7 0v5M11 0v4"/></g></g></g>
+        </g>
+        <g class="z" data-z="treppe">
+          <rect class="hl" x="232" y="140" width="56" height="300" fill="#ff7a3d" fill-opacity=".22"/>
+          <g class="ha hl"><polyline points="236,240 284,190 236,140"/><polyline points="236,340 284,290 236,240"/><polyline points="236,440 284,390 236,340"/></g>
+          <g class="hl" fill="#fff"><path class="funkel" d="M252 196l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="funkel" style="animation-delay:.4s" d="M272 292l2.500 6 6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500z"/><path class="funkel" style="animation-delay:.8s" d="M250 352l2.500 6 6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500z"/></g>
+        </g>
+        <g class="z" data-z="garten">
+          <rect class="hl" x="0" y="440" width="120" height="10" fill="#7fd08f"/>
+          <rect class="hl" x="14" y="398" width="58" height="42" rx="12" fill="#7fd08f" fill-opacity=".55"/>
+          <circle class="hl" cx="92" cy="364" r="28" fill="#7fd08f" fill-opacity=".45"/>
+          <g class="hl"><g class="mv-maeher"><rect x="20" y="426" width="22" height="11" rx="3" fill="#ff7a3d"/><circle cx="25" cy="438" r="3.500" fill="#fff"/><circle cx="38" cy="438" r="3.500" fill="#fff"/><path d="M42 428l12-16" stroke="#ff7a3d" stroke-width="3" stroke-linecap="round"/></g></g>
+        </g>
+        <g class="z" data-z="winter">
+          <rect class="hl decke l" x="0" y="432" width="120" height="9" rx="4" fill="#fff"/>
+          <rect class="hl decke r" x="400" y="432" width="120" height="9" rx="4" fill="#fff"/>
+          <g class="hl" transform="translate(60 404)"><circle r="20" fill="#ff7a3d"/><path d="M0-11V11M-9.500-5.500 9.500 5.500M9.500-5.500-9.500 5.500" stroke="#3a1400" stroke-width="2.6" stroke-linecap="round"/></g>
+        </g>
+        <g class="z" data-z="muell">
+          <rect class="hl" x="408" y="392" width="106" height="48" rx="8" fill="#ff7a3d" fill-opacity=".22"/>
+          <g class="mv-tonnen">
+            <g class="hf"><rect x="418" y="410" width="22" height="30" rx="3"/><rect x="446" y="410" width="22" height="30" rx="3"/><rect x="474" y="410" width="22" height="30" rx="3"/></g>
+            <rect x="416" y="405" width="26" height="6" rx="3" fill="#5aa7e0"/><rect x="444" y="405" width="26" height="6" rx="3" fill="#f2c94c"/><rect x="472" y="405" width="26" height="6" rx="3" fill="#9aa7a9"/>
+          </g>
+        </g>
+        <g class="z" data-z="handgriffe">
+          <circle class="hl glow" cx="260" cy="372" r="30" fill="#ffd27a" fill-opacity=".5"/>
+          <circle class="hl" cx="260" cy="372" r="7" fill="#ffd27a"/>
+          <rect class="hl" x="245" y="384" width="30" height="56" rx="2" fill="none" stroke="#ff7a3d" stroke-width="3"/>
+        </g>
+        <g class="z" data-z="fachfirmen">
+          <rect class="hl" x="120" y="440" width="280" height="80" fill="#ff7a3d" fill-opacity=".2"/>
+          <rect class="hl" x="150" y="462" width="40" height="46" rx="5" fill="none" stroke="#ff7a3d" stroke-width="3"/>
+          <g transform="translate(262 480)"><g class="pop"><rect x="-62" y="-14" width="124" height="28" rx="14" fill="#ff7a3d"/><text text-anchor="middle" y="5" font-size="13" font-weight="700" fill="#3a1400" font-family="ui-sans-serif,system-ui,Segoe UI,sans-serif">Fachbetrieb vor Ort</text></g></g>
+        </g>
+        <g class="z" data-z="kontrolle"><use href="#ok" x="260" y="100" class="pop "/><use href="#ok" x="165" y="290" class="pop d1"/><use href="#ok" x="360" y="480" class="pop d2"/><use href="#ok" x="458" y="380" class="pop d3"/></g>
+      </svg>
+      </div>
+      <div class="stationen">
+        <article class="station" data-z="kontrolle"><span class="nr">01</span><h3>Objektkontrolle</h3><p>Kontrollgänge durch Haus, Keller und Außenanlagen. Auffälligkeiten melden wir sofort.</p></article>
+        <article class="station" data-z="treppe"><span class="nr">02</span><h3>Treppenhausreinigung</h3><p>Treppenhäuser, Flure und Eingänge im festen Turnus.</p></article>
+        <article class="station" data-z="garten"><span class="nr">03</span><h3>Grünpflege</h3><p>Rasen mähen, Hecken schneiden, Beete und Laub.</p></article>
+        <article class="station" data-z="winter"><span class="nr">04</span><h3>Winterdienst</h3><p>Räumen und Streuen, jeder Einsatz dokumentiert.</p></article>
+        <article class="station" data-z="muell"><span class="nr">05</span><h3>Müllplatz und Tonnen</h3><p>Tonnen bereitstellen und zurückholen, Müllplatz sauber halten.</p></article>
+        <article class="station" data-z="uebergabe"><span class="nr">06</span><h3>Wohnungsübergaben</h3><p>Abnahme und Übergabe mit Protokoll, in Ihrem Auftrag.</p></article>
+        <article class="station" data-z="handgriffe"><span class="nr">07</span><h3>Kleine Handgriffe</h3><p>Leuchtmittel, Dichtungen, Türschließer erledigen wir gleich mit.</p></article>
+        <article class="station" data-z="fachfirmen"><span class="nr">08</span><h3>Koordination von Fachfirmen</h3><p>Wir weisen Fachbetriebe ein und begleiten den Termin.</p></article>
+      </div>
+    </div>
+    <div class="galerie" style="margin-top:28px">
       <div class="foto echt"><img src="bilder/treppenhaus.webp" width="1200" height="900" loading="lazy" alt="Frisch gereinigtes Treppenhaus in einem Mehrfamilienhaus in Hannover"></div>
       <div class="foto echt"><img src="bilder/heckenschnitt.webp" width="640" height="1138" loading="lazy" alt="Mitarbeiter beim Heckenschnitt an einem Wohnhaus" style="object-position:50% 20%"></div>
       <div class="foto echt"><img src="bilder/muellplatz.webp" width="1100" height="619" loading="lazy" alt="Aufgeräumter Müllplatz einer Wohnanlage mit bereitgestellten Tonnen"></div>
       <div class="foto echt"><img src="bilder/rasen.webp" width="640" height="1138" loading="lazy" alt="Gepflegte Rasenfläche hinter einem Mehrfamilienhaus" style="object-position:50% 70%"></div>
     </div>
-    <div class="grid3">
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17h6"/></svg></div><h3>Objektkontrolle</h3><p>Kontrollgänge durch Haus, Keller und Außenanlagen.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20V10"/></svg></div><h3>Treppenhausreinigung</h3><p>Treppenhäuser, Flure und Eingänge im festen Turnus.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7zM12 14c0-3 2.5-5.500 7-5.500 0 3.500-3 5.500-7 5.500z"/></svg></div><h3>Grünpflege</h3><p>Rasen, Hecken, Beete und Laub.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.500 6.500l15 11M19.500 6.500l-15 11"/><path d="M9.500 4 12 6.500 14.500 4M9.500 20l2.500-2.500 2.500 2.500"/></svg></div><h3>Winterdienst</h3><p>Räumen und Streuen, jeder Einsatz dokumentiert.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div><h3>Müllplatz und Tonnen</h3><p>Tonnen bereitstellen, Müllplatz sauber halten.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></div><h3>Wohnungsübergaben</h3><p>Abnahme und Übergabe mit Protokoll.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5.500a4 4 0 0 0 5 5L11 19a2.100 2.100 0 0 1-3-3z"/><path d="M14.500 5.500 17 3l4 4-2.500 2.500"/></svg></div><h3>Kleine Handgriffe</h3><p>Leuchtmittel, Dichtungen, Türschließer.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.500"/><circle cx="5" cy="19" r="2.500"/><circle cx="19" cy="19" r="2.500"/><path d="M12 7.500V12M12 12l-5.500 5M12 12l5.500 5"/></svg></div><h3>Koordination von Fachfirmen</h3><p>Wir weisen Fachbetriebe ein und begleiten den Termin.</p></article>
-      <article class="card" style="background:var(--petrol);color:var(--sand);border-color:transparent"><h3 style="font-size:1.4rem">Komplettbetreuung</h3><p style="color:#c9dcd6">Ein Vertrag, eine Monatspauschale, ein Ansprechpartner.</p><a class="btn btn-primary" href="#anfrage" style="margin-top:10px;justify-self:start">Angebot anfordern</a></article>
+    <div class="komplett">
+      <div><h3 style="font-size:1.4rem">Komplettbetreuung</h3><p>Ein Vertrag, eine Monatspauschale, ein Ansprechpartner.</p></div>
+      <a class="btn btn-primary" href="#anfrage">Angebot anfordern</a>
     </div>
     <p class="note ph">Platzhalter: Leistungsumfang (insbesondere Winterdienst und kleine Handgriffe) ist mit Lomi-Bau und der zuständigen Kammer abzustimmen.</p>
   </div>
@@ -509,9 +627,14 @@ footer.site a:hover{color:var(--ink)}
   <div class="wrap">
     <div>
       <span class="eyebrow">Einsatzgebiet</span>
-      <h2 style="margin-top:16px">Hannover und rund 40 Kilometer drumherum.</h2>
-      <p class="lead" style="margin-top:16px">Kurze Wege, damit wir zuverlässig vor Ort sind: in der Stadt und in der Region bis Hildesheim.</p>
-      <div class="towns">
+      <h2 style="margin-top:16px">Betreuen wir Ihr Objekt?</h2>
+      <p class="lead" style="margin-top:16px">Hannover und rund 40 Kilometer drumherum, bis Hildesheim. Geben Sie die Postleitzahl ein.</p>
+      <form class="plz" id="plzcheck" novalidate>
+        <input name="p" inputmode="numeric" maxlength="5" placeholder="z. B. 30159" aria-label="Postleitzahl des Objekts" autocomplete="postal-code">
+        <button class="btn btn-primary" type="submit">Prüfen</button>
+      </form>
+      <div class="plz-out" role="status" aria-live="polite"></div>
+      <div class="towns" style="margin-top:8px">
         <span class="pill">Hannover</span><span class="pill">Langenhagen</span><span class="pill">Garbsen</span><span class="pill">Laatzen</span><span class="pill">Lehrte</span><span class="pill">Hildesheim</span><span class="pill">Seelze</span><span class="pill">Burgdorf</span><span class="pill">Burgwedel</span><span class="pill">Wunstorf</span><span class="pill">Barsinghausen</span><span class="pill">Sarstedt</span><span class="pill">Springe</span>
       </div>
     </div>
@@ -520,17 +643,12 @@ footer.site a:hover{color:var(--ink)}
         <circle cx="200" cy="200" r="182" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.22)" stroke-dasharray="4 6"/>
         <circle cx="200" cy="200" r="120" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
         <circle cx="200" cy="200" r="60" fill="rgba(255,122,61,.14)" stroke="rgba(255,122,61,.5)"/>
+        <circle class="ring" cx="200" cy="200" r="120" fill="none" stroke="#ff7a3d" stroke-width="3"/>
         <path d="M232 20c-18 60-52 110-34 180s50 110 40 180" fill="none" stroke="#3f8f8c" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-        <g fill="#dcebe6">
-          <circle cx="203" cy="155" r="4"/><circle cx="160" cy="162" r="4"/><circle cx="150" cy="205" r="4"/><circle cx="216" cy="240" r="4"/>
-          <circle cx="278" cy="196" r="4"/><circle cx="272" cy="128" r="4"/><circle cx="226" cy="112" r="4"/><circle cx="104" cy="180" r="4"/>
-          <circle cx="118" cy="252" r="4"/><circle cx="150" cy="304" r="4"/><circle cx="244" cy="282" r="4"/><circle cx="292" cy="312" r="5"/>
-        </g>
-        <circle cx="200" cy="200" r="8" fill="#ff7a3d"/><circle cx="200" cy="200" r="15" fill="none" stroke="#ff7a3d" opacity=".5"/>
+        <circle data-ort="Langenhagen" cx="203" cy="155" r="4.500" fill="#dcebe6"/><circle data-ort="Garbsen" cx="160" cy="162" r="4.500" fill="#dcebe6"/><circle data-ort="Seelze" cx="150" cy="205" r="4.500" fill="#dcebe6"/><circle data-ort="Laatzen" cx="216" cy="240" r="4.500" fill="#dcebe6"/><circle data-ort="Lehrte" cx="278" cy="196" r="4.500" fill="#dcebe6"/><circle data-ort="Burgdorf" cx="272" cy="128" r="4.500" fill="#dcebe6"/><circle data-ort="Burgwedel" cx="226" cy="112" r="4.500" fill="#dcebe6"/><circle data-ort="Wunstorf" cx="104" cy="180" r="4.500" fill="#dcebe6"/><circle data-ort="Barsinghausen" cx="118" cy="252" r="4.500" fill="#dcebe6"/><circle data-ort="Springe" cx="150" cy="304" r="4.500" fill="#dcebe6"/><circle data-ort="Sarstedt" cx="244" cy="282" r="4.500" fill="#dcebe6"/><circle data-ort="Hildesheim" cx="292" cy="312" r="4.500" fill="#dcebe6"/>
+        <circle data-ort="Hannover" cx="200" cy="200" r="8" fill="#ff7a3d"/><circle cx="200" cy="200" r="15" fill="none" stroke="#ff7a3d" opacity=".5"/>
         <text class="hub" x="214" y="205">Hannover</text>
-        <text x="211" y="151">Langenhagen</text><text x="104" y="152">Garbsen</text><text x="104" y="222">Seelze</text><text x="225" y="250">Laatzen</text>
-        <text x="287" y="200">Lehrte</text><text x="281" y="124">Burgdorf</text><text x="196" y="100">Burgwedel</text><text x="52" y="172">Wunstorf</text>
-        <text x="52" y="270">Barsinghausen</text><text x="160" y="308">Springe</text><text x="254" y="278">Sarstedt</text><text x="302" y="318">Hildesheim</text>
+        <text x="211" y="151">Langenhagen</text><text x="104" y="152">Garbsen</text><text x="104" y="222">Seelze</text><text x="225" y="250">Laatzen</text><text x="287" y="200">Lehrte</text><text x="281" y="124">Burgdorf</text><text x="196" y="100">Burgwedel</text><text x="52" y="172">Wunstorf</text><text x="52" y="270">Barsinghausen</text><text x="160" y="308">Springe</text><text x="254" y="278">Sarstedt</text><text x="302" y="318">Hildesheim</text>
         <text x="200" y="392" text-anchor="middle" opacity=".6">Umkreis ca. 40 km, schematische Darstellung</text>
       </svg>
     </div>
@@ -587,6 +705,56 @@ footer.site a:hover{color:var(--ink)}
 </div>
 
 <script>
+document.documentElement.classList.add('js');
+(function(){
+  var st=[].slice.call(document.querySelectorAll('.station')), zs=[].slice.call(document.querySelectorAll('.buehne .z')),
+      nr=document.querySelector('.buehne-kopf i'), nm=document.querySelector('.buehne-kopf span');
+  if(!st.length) return;
+  function act(s){
+    st.forEach(function(x){x.classList.toggle('on',x===s)});
+    zs.forEach(function(z){z.classList.toggle('on',z.getAttribute('data-z')===s.getAttribute('data-z'))});
+    nr.textContent=(st.indexOf(s)+1)+' / '+st.length; nm.textContent=s.querySelector('h3').textContent;
+  }
+  act(st[0]);
+  if(!('IntersectionObserver' in window)){document.documentElement.classList.remove('js');return;}
+  var mob=window.matchMedia('(max-width:1000px)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)act(e.target)})},
+    {rootMargin:mob?'-64% 0px -26% 0px':'-49% 0px -49% 0px'});
+  st.forEach(function(s){io.observe(s)});
+})();
+(function(){
+  // PLZ-Liste: vor dem Livegang mit dem tatsaechlich bedienten Gebiet abgleichen
+  var ORTE={'30823':'Garbsen','30826':'Garbsen','30827':'Garbsen','30851':'Langenhagen','30853':'Langenhagen','30855':'Langenhagen',
+    '30880':'Laatzen','30890':'Barsinghausen','30900':'Wedemark','30916':'Isernhagen','30926':'Seelze','30938':'Burgwedel',
+    '30952':'Ronnenberg','30966':'Hemmingen','30974':'Wennigsen','30982':'Pattensen','30989':'Gehrden','31275':'Lehrte',
+    '31303':'Burgdorf','31311':'Uetze','31319':'Sehnde','31515':'Wunstorf','31535':'Neustadt am Rübenberge','31832':'Springe',
+    '31157':'Sarstedt','31134':'Hildesheim','31135':'Hildesheim','31137':'Hildesheim','31139':'Hildesheim','31141':'Hildesheim',
+    '31180':'Giesen','31177':'Harsum','31191':'Algermissen','31171':'Nordstemmen'};
+  function ort(p){var n=+p;
+    if((n>=30159&&n<=30179)||(n>=30419&&n<=30459)||(n>=30519&&n<=30559)||(n>=30625&&n<=30669)) return 'Hannover';
+    return ORTE[p]||'';}
+  var f=document.getElementById('plzcheck'); if(!f) return;
+  var out=f.nextElementSibling, map=document.querySelector('.map');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=f.p.value.trim(); out.className='plz-out'; out.textContent='';
+    [].forEach.call(map.querySelectorAll('.hit'),function(c){c.classList.remove('hit')});
+    if(!/^[0-9]{5}$/.test(p)){out.classList.add('nein');out.textContent='Bitte geben Sie eine fünfstellige Postleitzahl ein.';return;}
+    var o=ort(p), msg=document.createElement('span');
+    if(o){
+      out.classList.add('ja'); msg.textContent='Ja, '+o+' gehört zu unserem Einsatzgebiet.';
+      var dot=map.querySelector('circle[data-ort="'+o+'"]'); (dot||map.querySelector('.ring')).classList.add('hit');
+    } else if(/^(30|31|29)/.test(p)){
+      out.classList.add('rand'); msg.textContent='Das liegt am Rand unseres Gebiets. Fragen Sie an, wir prüfen es gern.';
+      map.querySelector('.ring').classList.add('hit');
+    } else {
+      out.classList.add('nein'); msg.textContent='Das liegt leider außerhalb unseres Einsatzgebiets rund um Hannover.'; out.appendChild(msg); return;
+    }
+    var b=document.createElement('a'); b.className='btn btn-primary'; b.href='#anfrage'; b.textContent='Angebot für '+p+' anfordern';
+    b.addEventListener('click',function(){var l=document.getElementById('plz'); if(l) l.value=p;});
+    out.appendChild(msg); out.appendChild(b);
+  });
+})();
 (function(){
   var form=document.getElementById('lead'), steps=[].slice.call(form.querySelectorAll('fieldset')),
       bars=form.querySelectorAll('.progress i'), back=form.querySelector('.btn-back'),
