@@ -116,6 +116,26 @@ legend{font-weight:700;font-size:1.05rem;padding:0;margin-bottom:12px}
 .done{text-align:center;padding:26px 6px}
 .done svg{width:54px;height:54px;color:var(--ok);margin:0 auto 14px}
 
+/* Fotos und Ansprechpartner */
+.foto{background:repeating-linear-gradient(135deg,rgba(255,196,0,.22) 0 10px,rgba(255,196,0,.08) 10px 20px),var(--mint);border:2px dashed #c9a400;border-radius:var(--r);display:grid;place-items:center;text-align:center;color:#5a4a00;font-weight:650;font-size:.86rem;padding:16px;line-height:1.35}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.person{display:flex;align-items:center;gap:14px;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.person .foto{width:60px;height:60px;border-radius:50%;flex:none;padding:0;font-size:.62rem}
+.person b{display:block;font-size:1.02rem;line-height:1.25}
+.person span{font-size:.9rem;color:var(--muted);line-height:1.35}
+.ali .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:center}
+.ali .foto{aspect-ratio:4/5;border-radius:24px}
+.ali blockquote{margin:22px 0 0;font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.4;font-weight:550;letter-spacing:-.01em}
+.ali cite{display:block;margin-top:14px;font-style:normal;font-size:.95rem;color:var(--muted);font-weight:400}
+.ali cite b{color:var(--ink)}
+.facts{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.facts li{display:flex;gap:12px;align-items:flex-start}
+.facts svg{flex:none;width:22px;height:22px;color:var(--ok);margin-top:2px}
+.ali-cta{display:flex;flex-wrap:wrap;gap:12px}
+.ali-cta .btn-ghost{box-shadow:inset 0 0 0 1.5px var(--line)}
+.galerie{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-bottom:22px}
+.galerie .foto{aspect-ratio:auto;min-height:230px}
+
 /* Zielgruppen-Leiste */
 .strip{padding:28px 0 0}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
@@ -219,7 +239,8 @@ footer.site a:hover{color:var(--ink)}
 
 @media (max-width:1000px){
   .nav nav{display:none}
-  .hero .wrap,.proof .wrap,.area .wrap{grid-template-columns:1fr}
+  .hero .wrap,.proof .wrap,.area .wrap,.ali .wrap{grid-template-columns:1fr}
+  .ali .foto{aspect-ratio:4/3;max-width:520px}
   .grid3{grid-template-columns:1fr 1fr}
   .grid4,.steps{grid-template-columns:1fr 1fr}
   .cta{grid-template-columns:1fr}
@@ -231,6 +252,7 @@ footer.site a:hover{color:var(--ink)}
   .nav .btn,.tel span{display:none}
   .tel{width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);justify-content:center}
   .grid3,.grid4,.steps,.vs,.row2{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr 1fr}.galerie .foto{min-height:150px}.galerie .foto:first-child{grid-column:span 2}
   .chips{grid-template-columns:1fr}
   .hero-cta .btn{width:100%}
   .entry{grid-template-columns:auto 1fr}.thumbs{display:none}
@@ -254,7 +276,7 @@ footer.site a:hover{color:var(--ink)}
     </a>
     <nav aria-label="Hauptnavigation">
       <a href="#leistungen">Leistungen</a>
-      <a href="#nachweis">Dokumentation</a>
+      <a href="#ali">Ansprechpartner</a>
       <a href="#ablauf">Ablauf</a>
       <a href="#gebiet">Einsatzgebiet</a>
       <a href="#faq">Fragen</a>
@@ -274,17 +296,17 @@ footer.site a:hover{color:var(--ink)}
   <div class="wrap">
     <div>
       <span class="eyebrow">Für Hausverwaltungen, WEGs und Eigentümer</span>
-      <h1 style="margin-top:18px">Hausmeisterservice in Hannover, den Sie <em>nicht kontrollieren</em> müssen.</h1>
-      <p class="lead">Leinewart betreut Mehrfamilienhäuser und Wohnanlagen in Hannover und der Region. Sie bekommen einen festen Ansprechpartner, nachvollziehbar dokumentierte Einsätze und ein Angebot mit klarem Leistungsverzeichnis.</p>
+      <h1 style="margin-top:18px">Ihr Hausmeisterservice in Hannover. <em>Persönlich betreut.</em></h1>
+      <p class="lead">Für Hausverwaltungen, Eigentümergemeinschaften und Eigentümer von Mehrfamilienhäusern. Mit Ali haben Sie einen Ansprechpartner, der Ihre Objekte kennt.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#anfrage">Angebot anfordern
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#ablauf">So läuft es ab</a>
       </div>
       <ul class="checks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Besichtigung vor Ort, in der Regel innerhalb von zwei Tagen nach Ihrer Anfrage</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Eigene Mitarbeiter und eigener Fuhrpark, keine wechselnden Subunternehmer</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Ein Ansprechpartner für alle Ihre Objekte</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Besichtigung meist innerhalb von zwei Tagen</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Eigene Mitarbeiter, eigener Fuhrpark</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Festpreis mit klarem Leistungsverzeichnis</li>
       </ul>
       <a class="rating" href="https://www.google.com/maps/search/?api=1&query=Lomi-Bau&query_place_id=ChIJAd13jux3sEcRafStiFKRp7o" target="_blank" rel="noopener">
         <b>5,0</b>
@@ -295,8 +317,12 @@ footer.site a:hover{color:var(--ink)}
     <!-- FORMULAR -->
     <div class="form-card" id="anfrage">
       <form id="lead" novalidate>
+        <div class="person">
+          <div class="foto">Foto Ali</div>
+          <div><b>Ali, Ihr Ansprechpartner</b><span class="ph">„Ihre Anfrage landet direkt bei mir.“</span></div>
+        </div>
         <h2>Angebot für Ihr Objekt</h2>
-        <p>Drei kurze Schritte, unverbindlich und kostenlos.</p>
+        <p>Drei kurze Schritte, unverbindlich.</p>
         <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 
         <fieldset class="on" data-step="1">
@@ -370,32 +396,24 @@ footer.site a:hover{color:var(--ink)}
   </div>
 </div>
 
-<!-- PROBLEM -->
-<section>
+<!-- ANSPRECHPARTNER -->
+<section class="ali" id="ali">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Warum Leinewart</span>
-      <h2>Ein Hausmeisterdienst soll Ihnen Arbeit abnehmen, nicht machen.</h2>
-      <p class="lead">Wer Objekte verwaltet, kennt die Rückfragen von Mietern und Beiräten. Wir organisieren unsere Arbeit so, dass Sie jederzeit eine Antwort haben.</p>
-    </div>
-    <div class="vs">
-      <div class="bad">
-        <h3>Was Verwalter oft erleben</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Niemand weiß, ob und wann jemand im Objekt war.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Jedes Mal ein anderer Ansprechpartner am Telefon.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Mängelmeldungen versanden, Mieter rufen erneut an.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Angebote, die sich nicht vergleichen lassen.</li>
-        </ul>
-      </div>
-      <div class="good">
-        <h3>Wie wir arbeiten</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg><span class="ph">Jeder Einsatz wird mit Datum, Uhrzeit und Fotos festgehalten.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Ein fester Ansprechpartner, der Ihre Objekte kennt.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg><span class="ph">Rückmeldung auf Mängelmeldungen innerhalb einer fest vereinbarten Frist.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Angebot mit Leistungsverzeichnis, Intervallen und Festpreis pro Monat.</li>
-        </ul>
+    <div class="foto">Foto: Ali, Porträt im Hochformat,<br>am besten vor einem betreuten Objekt</div>
+    <div>
+      <span class="eyebrow">Wer sich kümmert</span>
+      <h2 style="margin-top:16px">Ali schaut sich Ihr Objekt selbst an.</h2>
+      <blockquote><span class="ph">„Ich komme zur Besichtigung, erstelle Ihr Angebot und bleibe Ihr Ansprechpartner. Wenn etwas ist, rufen Sie mich an.“</span>
+        <cite><b>Ali</b> · Gründer und Leiter des ausführenden Betriebs Lomi-Bau</cite>
+      </blockquote>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Ein Ansprechpartner für alle Ihre Objekte</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Festes Team statt wechselnder Subunternehmer</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg><span class="ph">Jeder Einsatz mit Datum, Uhrzeit und Fotos belegt</span></li>
+      </ul>
+      <div class="ali-cta">
+        <a class="btn btn-primary" href="#anfrage">Besichtigung anfragen</a>
+        <a class="btn btn-ghost" href="#anfrage"><span class="ph">WhatsApp an Ali</span></a>
       </div>
     </div>
   </div>
@@ -407,18 +425,23 @@ footer.site a:hover{color:var(--ink)}
     <div class="head">
       <span class="eyebrow">Leistungen</span>
       <h2>Alles, was ein Objekt im Alltag braucht.</h2>
-      <p class="lead">Sie wählen einzelne Leistungen oder die Komplettbetreuung. Umfang und Intervalle legen wir gemeinsam im Leistungsverzeichnis fest.</p>
+      <p class="lead">Einzeln oder als Komplettbetreuung.</p>
+    </div>
+    <div class="galerie">
+      <div class="foto">Foto: Team bei der Arbeit im Treppenhaus</div>
+      <div class="foto">Foto: Fahrzeug vor einem Objekt in Hannover</div>
+      <div class="foto">Foto: Grünpflege an einer Wohnanlage</div>
     </div>
     <div class="grid3">
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17h6"/></svg></div><h3>Objektkontrolle</h3><p>Regelmäßige Kontrollgänge durch Haus, Keller, Technikräume und Außenanlagen. Auffälligkeiten melden wir Ihnen direkt.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20V10"/></svg></div><h3>Treppenhausreinigung</h3><p>Treppenhäuser, Flure, Eingänge und Gemeinschaftsräume im festen Turnus, auf Wunsch mit Glas- und Kellerreinigung.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7zM12 14c0-3 2.5-5.500 7-5.500 0 3.500-3 5.500-7 5.500z"/></svg></div><h3>Grünpflege</h3><p>Rasen mähen, Hecken und Sträucher schneiden, Beete und Wege sauber halten, Laub beseitigen.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.500 6.500l15 11M19.500 6.500l-15 11"/><path d="M9.500 4 12 6.500 14.500 4M9.500 20l2.500-2.500 2.500 2.500"/></svg></div><h3>Winterdienst</h3><p>Räumen und Streuen von Gehwegen, Zugängen und Stellplätzen nach den örtlichen Vorgaben, mit dokumentierten Einsätzen.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div><h3>Müllplatz und Tonnen</h3><p>Tonnen zur Abholung bereitstellen und zurückholen, Müllplätze kontrollieren und sauber halten.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></div><h3>Wohnungsübergaben</h3><p>Abnahmen und Übergaben mit Protokoll, Zählerständen und Schlüsselübergabe in Ihrem Auftrag.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5.500a4 4 0 0 0 5 5L11 19a2.100 2.100 0 0 1-3-3z"/><path d="M14.500 5.500 17 3l4 4-2.500 2.500"/></svg></div><h3>Kleine Handgriffe</h3><p>Leuchtmittel tauschen, Türschließer nachstellen, Dichtungen wechseln: Kleinigkeiten erledigen wir gleich mit.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.500"/><circle cx="5" cy="19" r="2.500"/><circle cx="19" cy="19" r="2.500"/><path d="M12 7.500V12M12 12l-5.500 5M12 12l5.500 5"/></svg></div><h3>Koordination von Fachfirmen</h3><p>Wenn ein Fachbetrieb nötig ist, weisen wir ihn vor Ort ein, begleiten den Termin und melden Ihnen das Ergebnis.</p></article>
-      <article class="card" style="background:var(--petrol);color:var(--sand);border-color:transparent"><h3 style="font-size:1.4rem">Komplettbetreuung</h3><p style="color:#c9dcd6">Alle Leistungen aus einer Hand, ein Vertrag, eine Monatspauschale, ein Ansprechpartner.</p><a class="btn btn-primary" href="#anfrage" style="margin-top:10px;justify-self:start">Angebot anfordern</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17h6"/></svg></div><h3>Objektkontrolle</h3><p>Kontrollgänge durch Haus, Keller und Außenanlagen.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20V10"/></svg></div><h3>Treppenhausreinigung</h3><p>Treppenhäuser, Flure und Eingänge im festen Turnus.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7zM12 14c0-3 2.5-5.500 7-5.500 0 3.500-3 5.500-7 5.500z"/></svg></div><h3>Grünpflege</h3><p>Rasen, Hecken, Beete und Laub.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.500 6.500l15 11M19.500 6.500l-15 11"/><path d="M9.500 4 12 6.500 14.500 4M9.500 20l2.500-2.500 2.500 2.500"/></svg></div><h3>Winterdienst</h3><p>Räumen und Streuen, jeder Einsatz dokumentiert.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div><h3>Müllplatz und Tonnen</h3><p>Tonnen bereitstellen, Müllplatz sauber halten.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></div><h3>Wohnungsübergaben</h3><p>Abnahme und Übergabe mit Protokoll.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5.500a4 4 0 0 0 5 5L11 19a2.100 2.100 0 0 1-3-3z"/><path d="M14.500 5.500 17 3l4 4-2.500 2.500"/></svg></div><h3>Kleine Handgriffe</h3><p>Leuchtmittel, Dichtungen, Türschließer.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.500"/><circle cx="5" cy="19" r="2.500"/><circle cx="19" cy="19" r="2.500"/><path d="M12 7.500V12M12 12l-5.500 5M12 12l5.500 5"/></svg></div><h3>Koordination von Fachfirmen</h3><p>Wir weisen Fachbetriebe ein und begleiten den Termin.</p></article>
+      <article class="card" style="background:var(--petrol);color:var(--sand);border-color:transparent"><h3 style="font-size:1.4rem">Komplettbetreuung</h3><p style="color:#c9dcd6">Ein Vertrag, eine Monatspauschale, ein Ansprechpartner.</p><a class="btn btn-primary" href="#anfrage" style="margin-top:10px;justify-self:start">Angebot anfordern</a></article>
     </div>
     <p class="note ph">Platzhalter: Leistungsumfang (insbesondere Winterdienst und kleine Handgriffe) ist mit Lomi-Bau und der zuständigen Kammer abzustimmen.</p>
   </div>
@@ -430,11 +453,11 @@ footer.site a:hover{color:var(--ink)}
     <div>
       <span class="eyebrow">Dokumentation</span>
       <h2 style="margin-top:16px">Sie sehen, was erledigt wurde.</h2>
-      <p class="lead" style="margin-top:16px">Wenn ein Mieter fragt, ob gestreut wurde, oder der Beirat wissen will, wann das Treppenhaus gereinigt wurde, haben Sie die Antwort schwarz auf weiß.</p>
+      <p class="lead" style="margin-top:16px">Fragt ein Mieter oder der Beirat nach, haben Sie die Antwort schwarz auf weiß.</p>
       <div class="feat ph">
-        <div><span class="n">1</span><h3>Einsatzprotokoll</h3><p>Jeder Termin mit Datum, Uhrzeit, Tätigkeit und Fotos.</p></div>
-        <div><span class="n">2</span><h3>Monatsbericht je Objekt</h3><p>Alle Einsätze und gemeldeten Auffälligkeiten auf einen Blick, zum Weiterleiten an Eigentümer oder Beirat.</p></div>
-        <div><span class="n">3</span><h3>Abrechnung zum Durchreichen</h3><p>Rechnungen weisen umlagefähige und nicht umlagefähige Leistungen getrennt aus.</p></div>
+        <div><span class="n">1</span><h3>Einsatzprotokoll</h3><p>Datum, Uhrzeit, Tätigkeit, Fotos.</p></div>
+        <div><span class="n">2</span><h3>Monatsbericht je Objekt</h3><p>Zum Weiterleiten an Eigentümer oder Beirat.</p></div>
+        <div><span class="n">3</span><h3>Abrechnung zum Durchreichen</h3><p>Umlagefähige Leistungen getrennt ausgewiesen.</p></div>
       </div>
     </div>
     <div class="report" aria-label="Beispielansicht eines Monatsberichts">
@@ -448,35 +471,18 @@ footer.site a:hover{color:var(--ink)}
   </div>
 </section>
 
-<!-- ZIELGRUPPEN -->
-<section class="bg-paper">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Für wen</span>
-      <h2>Passend für Ihre Rolle.</h2>
-    </div>
-    <div class="grid4">
-      <article class="aud"><h3>Hausverwaltungen</h3><ul><li>Ein Ansprechpartner für alle Objekte</li><li>Berichte zum Weiterleiten</li><li>Sonderkonditionen bei mehreren Objekten</li></ul></article>
-      <article class="aud"><h3>Eigentümer­gemeinschaften</h3><ul><li>Angebot als Vergleichsangebot für die Eigentümerversammlung</li><li>Klares Leistungsverzeichnis</li><li>Nachvollziehbare Monatspauschale</li></ul></article>
-      <article class="aud"><h3>Eigentümer von Mehrfamilien­häusern</h3><ul><li>Betreuung ohne eigenen Hausmeister</li><li>Rechnung passend zur Betriebskosten­abrechnung</li><li>Auch für kleinere Häuser</li></ul></article>
-      <article class="aud"><h3>Wohnungs­unternehmen</h3><ul><li>Unterstützung für eigene Teams</li><li>Feste Abläufe über mehrere Standorte</li><li>Wohnungsübergaben im Auftrag</li></ul></article>
-    </div>
-  </div>
-</section>
-
 <!-- ABLAUF -->
 <section class="dark" id="ablauf">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Ablauf</span>
-      <h2>In vier Schritten zur laufenden Betreuung.</h2>
-      <p class="lead">Auch der Wechsel vom bisherigen Dienstleister ist unkompliziert: Wir starten zum Stichtag, den Sie nennen.</p>
+      <h2>In vier Schritten zur Betreuung.</h2>
     </div>
     <div class="steps">
-      <div class="step"><h3>Anfrage</h3><p>Sie nennen uns Objekt, Größe und gewünschte Leistungen, per Formular oder Telefon.</p></div>
-      <div class="step"><h3>Besichtigung</h3><p>Wir sehen uns das Objekt vor Ort an, in der Regel innerhalb von zwei Tagen nach Ihrer Anfrage.</p></div>
-      <div class="step"><h3>Angebot</h3><p>Sie erhalten ein Angebot mit Leistungsverzeichnis, Intervallen und fester Monatspauschale.</p></div>
-      <div class="step"><h3>Start</h3><p>Zum vereinbarten Termin übernehmen wir. Sie haben ab dem ersten Tag Ihren festen Ansprechpartner.</p></div>
+      <div class="step"><h3>Anfrage</h3><p>Per Formular, Telefon oder WhatsApp.</p></div>
+      <div class="step"><h3>Besichtigung</h3><p>Ali kommt vorbei, meist innerhalb von zwei Tagen.</p></div>
+      <div class="step"><h3>Angebot</h3><p>Leistungsverzeichnis und feste Monatspauschale.</p></div>
+      <div class="step"><h3>Start</h3><p>Wir übernehmen zum Termin, den Sie nennen.</p></div>
     </div>
   </div>
 </section>
@@ -502,7 +508,7 @@ footer.site a:hover{color:var(--ink)}
     <div>
       <span class="eyebrow">Einsatzgebiet</span>
       <h2 style="margin-top:16px">Hannover und rund 40 Kilometer drumherum.</h2>
-      <p class="lead" style="margin-top:16px">Kurze Wege sind die Voraussetzung dafür, dass wir zuverlässig vor Ort sind. Deshalb betreuen wir Objekte in der Stadt und in der Region bis Hildesheim.</p>
+      <p class="lead" style="margin-top:16px">Kurze Wege, damit wir zuverlässig vor Ort sind: in der Stadt und in der Region bis Hildesheim.</p>
       <div class="towns">
         <span class="pill">Hannover</span><span class="pill">Langenhagen</span><span class="pill">Garbsen</span><span class="pill">Laatzen</span><span class="pill">Lehrte</span><span class="pill">Hildesheim</span><span class="pill">Seelze</span><span class="pill">Burgdorf</span><span class="pill">Burgwedel</span><span class="pill">Wunstorf</span><span class="pill">Barsinghausen</span><span class="pill">Sarstedt</span><span class="pill">Springe</span>
       </div>
@@ -537,7 +543,7 @@ footer.site a:hover{color:var(--ink)}
       <h2>Kurz beantwortet.</h2>
     </div>
     <div class="faq">
-      <details open><summary>Was kostet ein Hausmeisterservice für mein Objekt?</summary><p>Das hängt von Größe, Leistungen und Intervallen ab. Nach der Besichtigung erhalten Sie eine feste Monatspauschale mit Leistungsverzeichnis, sodass Sie genau sehen, was enthalten ist. <span class="ph">Platzhalter: Richtpreise je Objektgröße, sobald abgestimmt.</span></p></details>
+      <details><summary>Was kostet ein Hausmeisterservice für mein Objekt?</summary><p>Das hängt von Größe, Leistungen und Intervallen ab. Nach der Besichtigung erhalten Sie eine feste Monatspauschale mit Leistungsverzeichnis, sodass Sie genau sehen, was enthalten ist. <span class="ph">Platzhalter: Richtpreise je Objektgröße, sobald abgestimmt.</span></p></details>
       <details><summary>Sind die Kosten auf die Mieter umlagefähig?</summary><p>Hauswartkosten gehören nach der Betriebskostenverordnung grundsätzlich zu den umlagefähigen Betriebskosten, soweit sie nicht Instandhaltung, Instandsetzung oder Verwaltungsaufgaben betreffen und die Umlage im Mietvertrag vereinbart ist. Unsere Rechnungen weisen die Anteile getrennt aus, damit Sie sie leichter zuordnen können. Die rechtliche Einordnung im Einzelfall liegt bei Ihnen oder Ihrer Verwaltung.</p></details>
       <details><summary>Wir sind eine WEG. Bekommen wir ein Angebot für die Eigentümerversammlung?</summary><p>Ja. Sie erhalten ein schriftliches Angebot mit Leistungsverzeichnis, Intervallen und Monatspauschale, das sich als Vergleichsangebot für die Beschlussfassung eignet.</p></details>
       <details><summary>Wie läuft der Wechsel vom bisherigen Hausmeisterdienst?</summary><p>Sie nennen uns den Termin, zu dem der bisherige Vertrag endet. Wir besichtigen das Objekt vorher, stimmen das Leistungsverzeichnis ab und übernehmen zum Stichtag.</p></details>
@@ -553,8 +559,8 @@ footer.site a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="cta">
       <div>
-        <h2>Lassen Sie uns Ihr Objekt ansehen.</h2>
-        <p>Die Besichtigung ist kostenlos und unverbindlich. Danach haben Sie ein Angebot, das Sie vergleichen und weitergeben können.</p>
+        <h2>Ali schaut sich Ihr Objekt an.</h2>
+        <p>Kostenlos und unverbindlich. Danach haben Sie ein Angebot, das Sie vergleichen können.</p>
       </div>
       <div class="cta-btns">
         <a class="btn btn-primary" href="#anfrage">Angebot anfordern</a>
