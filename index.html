@@ -118,7 +118,8 @@ legend{font-weight:700;font-size:1.05rem;padding:0;margin-bottom:12px}
 
 /* Fotos und Ansprechpartner */
 .foto{background:repeating-linear-gradient(135deg,rgba(255,196,0,.22) 0 10px,rgba(255,196,0,.08) 10px 20px),var(--mint);border:2px dashed #c9a400;border-radius:var(--r);display:grid;place-items:center;text-align:center;color:#5a4a00;font-weight:650;font-size:.86rem;padding:16px;line-height:1.35}
-.foto img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.foto.echt{border:0;background:var(--mint);padding:0;overflow:hidden}
 .person{display:flex;align-items:center;gap:14px;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
 .person .foto{width:60px;height:60px;border-radius:50%;flex:none;padding:0;font-size:.62rem}
 .person b{display:block;font-size:1.02rem;line-height:1.25}
@@ -133,8 +134,8 @@ legend{font-weight:700;font-size:1.05rem;padding:0;margin-bottom:12px}
 .facts svg{flex:none;width:22px;height:22px;color:var(--ok);margin-top:2px}
 .ali-cta{display:flex;flex-wrap:wrap;gap:12px}
 .ali-cta .btn-ghost{box-shadow:inset 0 0 0 1.5px var(--line)}
-.galerie{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-bottom:22px}
-.galerie .foto{aspect-ratio:auto;min-height:230px}
+.galerie{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:14px;margin-bottom:22px}
+.galerie .foto{height:300px}
 
 /* Zielgruppen-Leiste */
 .strip{padding:28px 0 0}
@@ -240,7 +241,7 @@ footer.site a:hover{color:var(--ink)}
 @media (max-width:1000px){
   .nav nav{display:none}
   .hero .wrap,.proof .wrap,.area .wrap,.ali .wrap{grid-template-columns:1fr}
-  .ali .foto{aspect-ratio:4/3;max-width:520px}
+  .ali .foto{aspect-ratio:1/1;max-width:420px}
   .grid3{grid-template-columns:1fr 1fr}
   .grid4,.steps{grid-template-columns:1fr 1fr}
   .cta{grid-template-columns:1fr}
@@ -252,7 +253,7 @@ footer.site a:hover{color:var(--ink)}
   .nav .btn,.tel span{display:none}
   .tel{width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);justify-content:center}
   .grid3,.grid4,.steps,.vs,.row2{grid-template-columns:1fr}
-  .galerie{grid-template-columns:1fr 1fr}.galerie .foto{min-height:150px}.galerie .foto:first-child{grid-column:span 2}
+  .galerie{grid-template-columns:1fr 1fr}.galerie .foto{height:190px}
   .chips{grid-template-columns:1fr}
   .hero-cta .btn{width:100%}
   .entry{grid-template-columns:auto 1fr}.thumbs{display:none}
@@ -318,7 +319,7 @@ footer.site a:hover{color:var(--ink)}
     <div class="form-card" id="anfrage">
       <form id="lead" novalidate>
         <div class="person">
-          <div class="foto">Foto Ali</div>
+          <div class="foto echt"><img src="bilder/ali-klein.webp" width="160" height="160" alt="Ali, Ihr Ansprechpartner bei Leinewart"></div>
           <div><b>Ali, Ihr Ansprechpartner</b><span class="ph">„Ihre Anfrage landet direkt bei mir.“</span></div>
         </div>
         <h2>Angebot für Ihr Objekt</h2>
@@ -399,7 +400,7 @@ footer.site a:hover{color:var(--ink)}
 <!-- ANSPRECHPARTNER -->
 <section class="ali" id="ali">
   <div class="wrap">
-    <div class="foto">Foto: Ali, Porträt im Hochformat,<br>am besten vor einem betreuten Objekt</div>
+    <div class="foto echt"><img src="bilder/ali.webp" width="900" height="1014" loading="lazy" alt="Ali, Gründer und Leiter des ausführenden Betriebs Lomi-Bau" style="object-position:50% 15%"></div>
     <div>
       <span class="eyebrow">Wer sich kümmert</span>
       <h2 style="margin-top:16px">Ali schaut sich Ihr Objekt selbst an.</h2>
@@ -428,9 +429,10 @@ footer.site a:hover{color:var(--ink)}
       <p class="lead">Einzeln oder als Komplettbetreuung.</p>
     </div>
     <div class="galerie">
-      <div class="foto">Foto: Team bei der Arbeit im Treppenhaus</div>
-      <div class="foto">Foto: Fahrzeug vor einem Objekt in Hannover</div>
-      <div class="foto">Foto: Grünpflege an einer Wohnanlage</div>
+      <div class="foto echt"><img src="bilder/treppenhaus.webp" width="1200" height="900" loading="lazy" alt="Frisch gereinigtes Treppenhaus in einem Mehrfamilienhaus in Hannover"></div>
+      <div class="foto echt"><img src="bilder/heckenschnitt.webp" width="640" height="1138" loading="lazy" alt="Mitarbeiter beim Heckenschnitt an einem Wohnhaus" style="object-position:50% 20%"></div>
+      <div class="foto echt"><img src="bilder/muellplatz.webp" width="1100" height="619" loading="lazy" alt="Aufgeräumter Müllplatz einer Wohnanlage mit bereitgestellten Tonnen"></div>
+      <div class="foto echt"><img src="bilder/rasen.webp" width="640" height="1138" loading="lazy" alt="Gepflegte Rasenfläche hinter einem Mehrfamilienhaus" style="object-position:50% 70%"></div>
     </div>
     <div class="grid3">
       <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17h6"/></svg></div><h3>Objektkontrolle</h3><p>Kontrollgänge durch Haus, Keller und Außenanlagen.</p></article>
